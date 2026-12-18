@@ -10,6 +10,8 @@ extends Control
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	UiMobile.widen($VBox)
+	UiMobile.enlarge_controls($VBox)
 	retry_button.pressed.connect(_on_retry)
 	menu_button.pressed.connect(_on_menu)
 	if static_player != null:

@@ -11,6 +11,8 @@ extends Control
 
 
 func _ready() -> void:
+	UiMobile.widen($VBox)
+	UiMobile.enlarge_controls($VBox)
 	master_slider.value = GameState.settings["master_db"]
 	music_slider.value = GameState.settings["music_db"]
 	sfx_slider.value = GameState.settings["sfx_db"]

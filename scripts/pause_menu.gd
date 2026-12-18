@@ -9,6 +9,8 @@ var _open: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	UiMobile.widen($Panel)
+	UiMobile.enlarge_controls($Panel)
 	$Panel/VBox/Resume.pressed.connect(toggle)
 	$Panel/VBox/Settings.pressed.connect(_on_settings)
 	$Panel/VBox/Quit.pressed.connect(_on_quit)

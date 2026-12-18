@@ -12,6 +12,7 @@ config/features=PackedStringArray("4.3", "Forward Plus")
 boot_splash/bg_color=Color(0.0117, 0.0117, 0.0196, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
+config/version="1.2"
 
 [audio]
 
@@ -148,7 +149,7 @@ common/physics_interpolation=true
 [rendering]
 
 renderer/rendering_method="forward_plus"
-renderer/rendering_method.mobile="mobile"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.0117, 0.0117, 0.0196, 1)
 anti_aliasing/quality/msaa_3d=0

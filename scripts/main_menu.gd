@@ -11,8 +11,16 @@ var _settings_open: bool = false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	# Mobile: touch-friendly menu (buttons/labels enlarged, column widened,
+	# title bumped, hint line describes touch controls).
+	if UiMobile.is_mobile():
+		UiMobile.widen($Buttons)
+		UiMobile.enlarge_controls(self)
+		$Title.add_theme_font_size_override("font_size", 140)
+		$Hint.text = "LEFT STICK move - RUN sprint - DUCK crouch - ACT interact - NV night vision - MENU pause"
 	if version_label != null:
-		version_label.text = "v1.0  -  build %s" % "dev"
+		var version := str(ProjectSettings.get_setting("application/config/version", "1.0"))
+		version_label.text = "v%s  -  build %s" % [version, OS.get_name()]
 	$Buttons/NewGame.pressed.connect(_on_new_game)
 	$Buttons/Continue.pressed.connect(_on_continue)
 	$Buttons/Settings.pressed.connect(_on_settings)
@@ -21,7 +29,8 @@ func _ready() -> void:
 	$Buttons/Continue.disabled = not SaveSystem.has_save()
 	if settings_panel != null:
 		settings_panel.visible = false
-	TelegramReporter.notify("WARD 13 main menu loaded (build dev)")
+	var version := str(ProjectSettings.get_setting("application/config/version", "1.0"))
+	TelegramReporter.notify("WARD 13 v%s main menu loaded (%s)" % [version, OS.get_name()])
 
 
 func _on_new_game() -> void:
