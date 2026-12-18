@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
 [ext_resource type="Shader" path="res://assets/shaders/vhs.gdshader" id="2"]
@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/final/sfx/static_burst_3.ogg" id="5"]
 [ext_resource type="AudioStream" path="res://assets/audio/final/player/heartbeat_slow.ogg" id="6"]
 [ext_resource type="AudioStream" path="res://assets/audio/final/player/heartbeat_fast.ogg" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="8"]
 
 [sub_resource type="ShaderMaterial" id="1"]
 shader = ExtResource("2")
@@ -191,3 +192,5 @@ heartbeat_slow = ExtResource("6")
 heartbeat_fast = ExtResource("7")
 bus = &"Player"
 volume_db = -20.0
+
+[node name="TouchControls" parent="." instance=ExtResource("8")]

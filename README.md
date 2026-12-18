@@ -47,6 +47,17 @@ There are no weapons. You can only run, hide, close doors — and keep recording
 | Pause | Esc | Start |
 | Debug screenshot | F9 | — |
 
+### Touch (Android build)
+
+The Android build ships with on-screen controls: a virtual **move joystick**
+(bottom-left), a **look pad** (drag anywhere on the right half of the screen)
+and buttons — **RUN**, **DUCK**, **ACT** (interact / leave hiding / cutscene
+skip prompt), **NV** (night vision), **L< / R>** (lean), **SKIP** (hold to
+fast-forward cutscenes) and **MENU** (pause). They drive the same input actions
+as the keyboard/gamepad, so gameplay is identical on every platform.
+The layer only appears on mobile builds; for desktop layout testing run:
+`godot --path . res://scenes/levels/main_level.tscn ++ --touch-preview`.
+
 ## Running
 
 1. Install [Godot 4.3](https://godotengine.org/download) (standard build, no .NET needed).
@@ -58,6 +69,24 @@ godot --path . res://scenes/ui/main_menu.tscn
 
 3. Export (optional): install export templates via the editor, then use the included
    `export_presets.cfg` presets for **Windows Desktop** and **Android**.
+
+### Building the Android APK (32-bit optimized)
+
+The **Android** preset targets **armeabi-v7a only** (32-bit), ETC2/ASTC
+textures, `minSdk 21` / `targetSdk 34`, landscape (`sensorLandscape`) with
+immersive mode, and the Mobile renderer. Rebuild it headless:
+
+```sh
+# one-time: Android SDK (platform-34, build-tools 34.0.0), JDK 17+,
+# export templates 4.3, then point Godot at them:
+#   editor settings: filesystem/export/android/android_sdk_path / java_sdk_path
+godot --headless --path . --export-release "Android" exports/ward13_v1.1_arm32.apk
+```
+
+The release signing key lives in `config/release.keystore` (alias `ward13`,
+password in `export_presets.cfg`) — keep it if you want update-compatible
+installs. The UI font is **VT323** (camcorder OSD style, OFL-1.1), applied
+project-wide via `gui/theme/custom_font`.
 
 ## Telegram live progress (optional, dev feature)
 
@@ -82,8 +111,8 @@ only log a warning.
 ```
 scenes/       ui, player, enemies, props, cutscenes, levels (.tscn)
 scripts/      logic only - zero asset paths, zero load()/preload()
-assets/       CC0 assets grouped by type and source (models, textures, hdri, audio, shaders)
-config/       telegram.cfg (gitignored)
+assets/       CC0 assets grouped by type and source (models, textures, hdri, audio, shaders, fonts)
+config/       telegram.cfg, release.keystore (signing key)
 ```
 
 Every asset (meshes, textures, audio, shader, animations) is wired through
@@ -103,6 +132,8 @@ OpenGameArt CC0 audio packs). Full list with source URLs and license proof:
 - Navmesh is baked at level load from static collision (`NavigationRegion3D`),
   door leaves are excluded from the navmesh source so enemies path through doorways
   and open them by proximity.
+- UI font: VT323 (OFL 1.1) set as the project default font - camcorder OSD
+  aesthetic across menus, HUD, subtitles and touch buttons.
 - Saves: `user://save_01.json` (single checkpoint slot), settings: `user://settings.cfg`.
 - Occluders, limited dynamic lights and low-poly CC0 furniture keep the frame rate
   stable on mid-range hardware.

@@ -31,6 +31,29 @@ func _ready() -> void:
 		_http.timeout = 20.0
 		add_child(_http)
 		_rng.randomize()
+		# Dev/CI helper: godot ... ++ --save-shots saves viewport PNGs to /tmp/shots
+		# every few seconds (in addition to any Telegram uploads).
+		if OS.get_cmdline_user_args().has("--save-shots"):
+				_start_local_shots()
+
+
+func _start_local_shots() -> void:
+		var timer := Timer.new()
+		timer.wait_time = 4.0
+		timer.timeout.connect(_save_local_shot)
+		add_child(timer)
+		timer.start()
+
+
+func _save_local_shot() -> void:
+		var vp := get_viewport()
+		if vp == null:
+				return
+		var img := vp.get_texture().get_image()
+		if img == null or img.is_empty():
+				return
+		DirAccess.make_dir_recursive_absolute("/tmp/shots")
+		img.save_png("/tmp/shots/shot_%d.png" % Time.get_ticks_msec())
 
 
 func _load_config() -> void:

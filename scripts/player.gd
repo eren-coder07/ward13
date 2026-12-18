@@ -55,6 +55,20 @@ func _ready() -> void:
 		add_to_group("player")
 		stamina = stamina_max
 		_apply_audio()
+		# Capture the mouse for desktop look input. On mobile (touch) the cursor
+		# stays visible so emulated mouse motion never double-rotates the camera.
+		if not OS.has_feature("mobile"):
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Look input from the touch look pad (mobile). Shares the mouse sensitivity
+## pipeline so the settings slider affects touch the same way as mouse look.
+func add_look_delta(touch_delta: Vector2) -> void:
+		if frozen or hidden:
+				return
+		var sens := 0.0022 * mouse_sensitivity * float(GameState.settings["sensitivity"])
+		rotate_y(-touch_delta.x * sens)
+		head.rotation.x = clampf(head.rotation.x - touch_delta.y * sens, -1.45, 1.45)
 
 
 func _apply_audio() -> void:
@@ -286,7 +300,7 @@ func enter_hiding(spot: Node3D) -> void:
 				global_position = marker.global_position
 		rotation = spot.global_rotation
 		head.rotation.x = 0.0
-		GameState.show_subtitle("HIDDEN - press E to leave", 2.0)
+		GameState.show_subtitle("HIDDEN - press ACT / E to leave", 2.0)
 		var hud := get_tree().get_first_node_in_group("hud")
 		if hud != null and hud.has_method("set_hidden_state"):
 				hud.call("set_hidden_state", true)

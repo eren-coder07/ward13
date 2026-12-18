@@ -1,6 +1,9 @@
 # CREDITS_ASSETS.md — WARD 13
 
-Every asset in this project is **CC0 / Public Domain** (no attribution required).
+Every asset in this project is **CC0 / Public Domain** (no attribution required),
+except the UI font **VT323**, which is **SIL Open Font License 1.1** — a
+permissive license that is free for commercial use, allows embedding and needs
+no attribution (license text included in the repo).
 No CC-BY, no attribution-required licenses are used anywhere.
 All files live in `res://assets/` and are wired exclusively through `.tscn` / `.tres`
 scene resources — never loaded from code.
@@ -66,6 +69,15 @@ the repo; the packed originals remain available at the URLs below.
 | Reversing Time | https://opengameart.org/content/reversing-time-stuck-in-time | tension_loop.ogg |
 | Breathing Tired | https://opengameart.org/content/breathing-tired | breathing.ogg |
 | Ghost Breath | https://opengameart.org/content/ghost-breath | ghost_breath.ogg |
+
+## Fonts
+
+| Font | License | Source | Used for |
+|---|---|---|---|
+| VT323 (Regular) | SIL Open Font License 1.1 (free for commercial use, embedding allowed, no attribution required; license text shipped alongside in `assets/fonts/vt323/OFL.txt`) | https://github.com/google/fonts/tree/main/ofl/vt323 (Peter Hull / The VT323 Project Authors) | Project-wide UI font — menus, HUD, subtitles, touch buttons. Chosen for its VT-terminal / camcorder OSD look that matches the found-footage theme. |
+
+Wired through the project setting `gui/theme/custom_font` in `project.godot`
+(applies to every Control node in the game) — never loaded from code.
 
 ## Project icon
 
