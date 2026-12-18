@@ -1,0 +1,13 @@
+# Godot
+.godot/
+*.translation
+# local secrets (never commit)
+config/telegram.cfg
+# dev-only tools and outputs
+tools/
+exports/
+dev_screens/
+*.tmp
+# OS
+.DS_Store
+Thumbs.db

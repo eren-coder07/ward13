@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/credits.gd" id="1"]
+
+[node name="Credits" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg" type="ColorRect" parent="."]
+color = Color(0.012, 0.012, 0.02, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="."]
+text = "WARD 13"
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.55, 1, 0.6, 1)
+horizontal_alignment = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 60
+offset_bottom = 180
+
+[node name="Body" type="Label" parent="."]
+horizontal_alignment = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = 200
+offset_bottom = 920
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.62, 0.66, 0.62, 0.85)
+text = "A found-footage survival horror built with Godot 4.\n\nGAME\nDesign, code, levels: WARD 13 team\n\nASSETS - 100% CC0 / PUBLIC DOMAIN\n3D furniture models + PBR textures + HDRI: Poly Haven (polyhaven.com)\nAudio packs: OpenGameArt (opengameart.org), all CC0:\n100 CC0 SFX, Different Steps, 100 CC0 wood & metal SFX,\nAmbient Horror, Dark Ambiences, Heartbeat Sounds, Static,\nFrequency Static SFX, Space Winds, Storm Arwen 2022,\nReversing Time, Breathing Tired, Ghost Breath\n\nFull asset list and source URLs: CREDITS_ASSETS.md"
+
+[node name="Back" type="Button" parent="."]
+text = "BACK"
+theme_override_font_sizes/font_size = 26

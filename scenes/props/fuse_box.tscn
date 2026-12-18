@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/fuse_box.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/final/doors/lock_open.ogg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/final/doors/wood_close_1.ogg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/ph/rusty_metal_02_Diffuse_1k.jpg" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="1"]
+albedo_texture = ExtResource("4")
+roughness = 0.5
+uv1_scale = Vector3(1, 1, 1)
+emission_enabled = true
+emission = Color(0.1, 0.5, 0.15, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(0.5, 0.72, 0.24)
+material = SubResource("1")
+
+[sub_resource type="BoxShape3D" id="3"]
+size = Vector3(0.5, 0.72, 0.24)
+
+[node name="FuseBox" type="StaticBody3D"]
+script = ExtResource("1")
+fuse_stream = ExtResource("2")
+empty_stream = ExtResource("3")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("2")
+position = Vector3(0, 1, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+shape = SubResource("3")
+position = Vector3(0, 1, 0)
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="."]
+bus = &"SFX"
+unit_size = 8.0

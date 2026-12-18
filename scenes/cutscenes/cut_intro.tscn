@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene_player.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/final/ambient/dark_ambience_1.ogg" id="2"]
+
+[ext_resource type="AnimationLibrary" path="/home/z/my-project/ward13/scenes/cutscenes/cut_intro_anim.tres" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/final/ambient/dark_ambience_1.ogg" id="4"]
+
+[node name="cut_intro" type="Node3D"]
+script = ExtResource("1")
+cutscene_name = "cut_intro"
+anim_player_path = NodePath("AnimationPlayer")
+scene_cam_path = NodePath("Camera3D")
+burst_times = [7.8, 8.6]
+drone_stream = ExtResource("2")
+drone_db = -6.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+fov = 62
+near = 0.05
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": ExtResource("3")
+}
+
+[node name="Sting" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4")
+bus = &"Music"
+volume_db = -6.0
+
+[node name="Captions" type="Label" parent="."]
+text = ""
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+horizontal_alignment = 1
+offset_left = 200
+offset_top = 880
+offset_right = 1720
+offset_bottom = 960

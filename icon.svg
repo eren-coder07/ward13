@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="14" fill="#0c0c12"/>
+  <rect x="10" y="38" width="86" height="52" rx="8" fill="#16161f" stroke="#3c3c4f" stroke-width="3"/>
+  <polygon points="96,56 120,44 120,84 96,72" fill="#16161f" stroke="#3c3c4f" stroke-width="3"/>
+  <circle cx="46" cy="64" r="15" fill="#0e2312" stroke="#2f9e44" stroke-width="3"/>
+  <circle cx="46" cy="64" r="6" fill="#59d96a"/>
+  <circle cx="102" cy="50" r="6" fill="#e03131"/>
+  <text x="22" y="112" font-family="monospace" font-size="18" fill="#59d96a">REC 13</text>
+</svg>

@@ -1,0 +1,193 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/shaders/vhs.gdshader" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/final/sfx/static_burst_1.ogg" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/final/sfx/static_burst_2.ogg" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/final/sfx/static_burst_3.ogg" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/final/player/heartbeat_slow.ogg" id="6"]
+[ext_resource type="AudioStream" path="res://assets/audio/final/player/heartbeat_fast.ogg" id="7"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("2")
+
+[sub_resource type="StyleBoxFlat" id="2"]
+bg_color = Color(0.03, 0.05, 0.03, 0.96)
+border_color = Color(0.2, 0.45, 0.22, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+border_width_bottom = 2
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="VHSRect" type="ColorRect" parent="."]
+material = SubResource("1")
+mouse_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="Control" parent="."]
+mouse_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RecLabel" type="Label" parent="Overlay"]
+text = "REC"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 0.25, 0.2, 1)
+offset_left = 24
+offset_top = 20
+offset_bottom = 56
+offset_right = 260
+
+[node name="TimestampLabel" type="Label" parent="Overlay"]
+text = "REC 00:00:00  PLAY"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.55, 1, 0.6, 1)
+offset_left = 24
+offset_top = 58
+offset_bottom = 92
+offset_right = 520
+
+[node name="BatteryLabel" type="Label" parent="Overlay"]
+text = "BAT 100%"
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.55, 1, 0.6, 1)
+anchor_left = 1.0
+offset_left = -300
+offset_top = 20
+offset_bottom = 56
+anchor_right = 1.0
+offset_right = -24
+
+[node name="NVLabel" type="Label" parent="Overlay"]
+text = ""
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.55, 1, 0.6, 1)
+anchor_left = 1.0
+offset_left = -300
+offset_top = 58
+offset_bottom = 92
+anchor_right = 1.0
+offset_right = -24
+
+[node name="NotesLabel" type="Label" parent="Overlay"]
+text = "NOTES 0/5"
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.62, 0.66, 0.62, 0.85)
+anchor_left = 1.0
+offset_left = -300
+offset_top = 96
+offset_bottom = 128
+anchor_right = 1.0
+offset_right = -24
+
+[node name="ObjectiveLabel" type="Label" parent="Overlay"]
+text = "OBJECTIVE:"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.55, 1, 0.6, 1)
+offset_left = 24
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -90
+offset_bottom = -48
+offset_right = 1100
+
+[node name="PromptLabel" type="Label" parent="Overlay"]
+text = ""
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+offset_left = 760
+offset_top = 560
+offset_bottom = 600
+offset_right = 1160
+
+[node name="HiddenLabel" type="Label" parent="Overlay"]
+text = "H I D D E N"
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.55, 1, 0.6, 1)
+offset_left = 760
+offset_top = 470
+offset_bottom = 530
+offset_right = 1160
+
+[node name="SkipLabel" type="Label" parent="Overlay"]
+text = "HOLD [E] TO SKIP"
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.62, 0.66, 0.62, 0.85)
+anchor_left = 1.0
+offset_left = -480
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -80
+offset_bottom = -44
+anchor_right = 1.0
+offset_right = -24
+
+[node name="SubtitleLabel" type="Label" parent="Overlay"]
+text = ""
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+offset_left = 260
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -160
+offset_bottom = -100
+anchor_right = 1.0
+offset_right = -260
+
+[node name="NotePanel" type="PanelContainer" parent="."]
+visible = false
+theme_override_styles/panel = SubResource("2")
+offset_left = 560
+offset_top = 220
+offset_right = 1360
+offset_bottom = 780
+
+[node name="VBox" type="VBoxContainer" parent="NotePanel"]
+theme_override_constants/separation = 14
+
+[node name="NoteTitle" type="Label" parent="NotePanel/VBox"]
+text = "NOTE"
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.55, 1, 0.6, 1)
+
+[node name="NoteBody" type="RichTextLabel" parent="NotePanel/VBox"]
+text = ""
+theme_override_font_sizes/normal_font_size = 22
+size_flags_vertical = 3
+
+[node name="Hint" type="Label" parent="NotePanel/VBox"]
+text = "[E] close"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.62, 0.66, 0.62, 0.85)
+
+[node name="BurstPlayer" type="AudioStreamPlayer" parent="."]
+static_burst_streams = [ExtResource("3"), ExtResource("4"), ExtResource("5")]
+bus = &"SFX"
+volume_db = -2.0
+
+[node name="HeartPlayer" type="AudioStreamPlayer" parent="."]
+heartbeat_slow = ExtResource("6")
+heartbeat_fast = ExtResource("7")
+bus = &"Player"
+volume_db = -20.0
