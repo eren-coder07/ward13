@@ -58,6 +58,11 @@ as the keyboard/gamepad, so gameplay is identical on every platform.
 The layer only appears on mobile builds; for desktop layout testing run:
 `godot --path . res://scenes/levels/main_level.tscn ++ --touch-preview`.
 
+## Download (Android)
+
+Prebuilt signed APK: https://github.com/eren-coder07/ward13/releases/latest
+(`ward13_v1.2_arm32.apk` - armeabi-v7a, Android 5.0+).
+
 ## Running
 
 1. Install [Godot 4.3](https://godotengine.org/download) (standard build, no .NET needed).
