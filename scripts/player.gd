@@ -68,7 +68,13 @@ func add_look_delta(touch_delta: Vector2) -> void:
 				return
 		var sens := 0.0022 * mouse_sensitivity * float(GameState.settings["sensitivity"])
 		rotate_y(-touch_delta.x * sens)
-		head.rotation.x = clampf(head.rotation.x - touch_delta.y * sens, -1.45, 1.45)
+		head.rotation.x = clampf(head.rotation.x + touch_delta.y * sens * _look_y_sign(),
+						-1.45, 1.45)
+
+
+func _look_y_sign() -> float:
+	# Settings > INVERT LOOK flips vertical look for mouse, touch and pad.
+	return 1.0 if bool(GameState.settings["invert_y"]) else -1.0
 
 
 func _apply_audio() -> void:
@@ -84,7 +90,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				var motion := event as InputEventMouseMotion
 				var sens := 0.0022 * mouse_sensitivity * float(GameState.settings["sensitivity"])
 				rotate_y(-motion.relative.x * sens)
-				head.rotation.x = clampf(head.rotation.x - motion.relative.y * sens,
+				head.rotation.x = clampf(head.rotation.x + motion.relative.y * sens * _look_y_sign(),
 								-1.45, 1.45)
 		# Interact / exit hiding.
 		if event.is_action_pressed("interact"):
@@ -103,7 +109,7 @@ func _physics_process(delta: float) -> void:
 				if look.length() > 0.05:
 						var sens := 2.6 * mouse_sensitivity * float(GameState.settings["sensitivity"])
 						rotate_y(-look.x * sens * delta)
-						head.rotation.x = clampf(head.rotation.x - look.y * sens * delta,
+						head.rotation.x = clampf(head.rotation.x + look.y * sens * delta * _look_y_sign(),
 										-1.45, 1.45)
 
 		_update_stamina(delta)

@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Bg" type="ColorRect" parent="."]
-color = Color(0.012, 0.012, 0.02, 0.94)
+color = Color(0.012, 0.012, 0.02, 0.95)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -19,78 +19,217 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="."]
-theme_override_constants/separation = 20
+theme_override_constants/separation = 14
 anchor_left = 0.5
+anchor_top = 0.0
 anchor_right = 0.5
-offset_left = -360
-offset_right = 360
-offset_top = 120
-offset_bottom = 900
+anchor_bottom = 1.0
+offset_left = -430
+offset_right = 430
+offset_top = 30
+offset_bottom = -110
 
-[node name="MasterRow" type="HBoxContainer" parent="VBox"]
-theme_override_constants/separation = 18
+[node name="Header" type="Label" parent="VBox"]
+text = "= SETTINGS ="
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(0.55, 1, 0.6, 1)
+horizontal_alignment = 1
 
-[node name="MasterLabel" type="Label" parent="VBox/MasterRow"]
-text = "MASTER VOLUME"
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Inner" type="VBoxContainer" parent="VBox/Scroll"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="SecGraphics" type="Label" parent="VBox/Scroll/Inner"]
+text = "- GRAPHICS -"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.8, 0.45, 1)
+
+[node name="QualityRow" type="HBoxContainer" parent="VBox/Scroll/Inner"]
+theme_override_constants/separation = 20
+
+[node name="QualityLabel" type="Label" parent="VBox/Scroll/Inner/QualityRow"]
+text = "QUALITY PRESET"
 theme_override_font_sizes/font_size = 22
-custom_minimum_size = Vector3(240, 0, 0)
+custom_minimum_size = Vector3(300, 0, 0)
 
-[node name="MasterSlider" type="HSlider" parent="VBox/MasterRow"]
-min_value = -30
-max_value = 6
-step = 1.0
-custom_minimum_size = Vector3(380, 24, 0)
+[node name="QualityOption" type="OptionButton" parent="VBox/Scroll/Inner/QualityRow"]
+custom_minimum_size = Vector3(240, 44, 0)
+theme_override_font_sizes/font_size = 22
+
+[node name="ScaleRow" type="HBoxContainer" parent="VBox/Scroll/Inner"]
+theme_override_constants/separation = 20
+
+[node name="ScaleLabel" type="Label" parent="VBox/Scroll/Inner/ScaleRow"]
+text = "RENDER SCALE"
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector3(300, 0, 0)
+
+[node name="ScaleSlider" type="HSlider" parent="VBox/Scroll/Inner/ScaleRow"]
+min_value = 0.3
+max_value = 1.0
+step = 0.05
+value = 1.0
+custom_minimum_size = Vector3(300, 26, 0)
+size_flags_horizontal = 3
 size_flags_vertical = 1
 
-[node name="MusicRow" type="HBoxContainer" parent="VBox"]
-theme_override_constants/separation = 18
-
-[node name="MusicLabel" type="Label" parent="VBox/MusicRow"]
-text = "MUSIC VOLUME"
+[node name="ScaleValue" type="Label" parent="VBox/Scroll/Inner/ScaleRow"]
+text = "100%"
 theme_override_font_sizes/font_size = 22
-custom_minimum_size = Vector3(240, 0, 0)
+horizontal_alignment = 2
+custom_minimum_size = Vector3(90, 0, 0)
 
-[node name="MusicSlider" type="HSlider" parent="VBox/MusicRow"]
-min_value = -30
-max_value = 6
-step = 1.0
-custom_minimum_size = Vector3(380, 24, 0)
-size_flags_vertical = 1
-
-[node name="SfxRow" type="HBoxContainer" parent="VBox"]
-theme_override_constants/separation = 18
-
-[node name="SfxLabel" type="Label" parent="VBox/SfxRow"]
-text = "SFX VOLUME"
+[node name="ShadowsCheck" type="CheckButton" parent="VBox/Scroll/Inner"]
+text = "SHADOWS (EXPENSIVE)"
 theme_override_font_sizes/font_size = 22
-custom_minimum_size = Vector3(240, 0, 0)
 
-[node name="SfxSlider" type="HSlider" parent="VBox/SfxRow"]
-min_value = -30
-max_value = 6
-step = 1.0
-custom_minimum_size = Vector3(380, 24, 0)
-size_flags_vertical = 1
-
-[node name="SensRow" type="HBoxContainer" parent="VBox"]
-theme_override_constants/separation = 18
-
-[node name="SensLabel" type="Label" parent="VBox/SensRow"]
-text = "MOUSE SENSITIVITY"
+[node name="GlowCheck" type="CheckButton" parent="VBox/Scroll/Inner"]
+text = "GLOW / BLOOM"
 theme_override_font_sizes/font_size = 22
-custom_minimum_size = Vector3(240, 0, 0)
 
-[node name="SensSlider" type="HSlider" parent="VBox/SensRow"]
+[node name="FogCheck" type="CheckButton" parent="VBox/Scroll/Inner"]
+text = "FOG"
+theme_override_font_sizes/font_size = 22
+
+[node name="VhsCheck" type="CheckButton" parent="VBox/Scroll/Inner"]
+text = "VHS FILTER"
+theme_override_font_sizes/font_size = 22
+
+[node name="FpsCapRow" type="HBoxContainer" parent="VBox/Scroll/Inner"]
+theme_override_constants/separation = 20
+
+[node name="FpsCapLabel" type="Label" parent="VBox/Scroll/Inner/FpsCapRow"]
+text = "FPS LIMIT"
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector3(300, 0, 0)
+
+[node name="FpsCapOption" type="OptionButton" parent="VBox/Scroll/Inner/FpsCapRow"]
+custom_minimum_size = Vector3(240, 44, 0)
+theme_override_font_sizes/font_size = 22
+
+[node name="ShowFpsCheck" type="CheckButton" parent="VBox/Scroll/Inner"]
+text = "SHOW FPS COUNTER"
+theme_override_font_sizes/font_size = 22
+
+[node name="SecControls" type="Label" parent="VBox/Scroll/Inner"]
+text = "- CONTROLS -"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.8, 0.45, 1)
+
+[node name="SensRow" type="HBoxContainer" parent="VBox/Scroll/Inner"]
+theme_override_constants/separation = 20
+
+[node name="SensLabel" type="Label" parent="VBox/Scroll/Inner/SensRow"]
+text = "LOOK SENSITIVITY"
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector3(300, 0, 0)
+
+[node name="SensSlider" type="HSlider" parent="VBox/Scroll/Inner/SensRow"]
 min_value = 0.2
 max_value = 3.0
 step = 0.05
-custom_minimum_size = Vector3(380, 24, 0)
+value = 1.0
+custom_minimum_size = Vector3(300, 26, 0)
+size_flags_horizontal = 3
 size_flags_vertical = 1
 
-[node name="FullscreenCheck" type="CheckButton" parent="VBox"]
-text = "FULLSCREEN"
+[node name="SensValue" type="Label" parent="VBox/Scroll/Inner/SensRow"]
+text = "1.00"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+custom_minimum_size = Vector3(90, 0, 0)
+
+[node name="InvertYCheck" type="CheckButton" parent="VBox/Scroll/Inner"]
+text = "INVERT LOOK (UP/DOWN)"
+theme_override_font_sizes/font_size = 22
+
+[node name="SecAudio" type="Label" parent="VBox/Scroll/Inner"]
+text = "- AUDIO -"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.8, 0.45, 1)
+
+[node name="MasterRow" type="HBoxContainer" parent="VBox/Scroll/Inner"]
+theme_override_constants/separation = 20
+
+[node name="MasterLabel" type="Label" parent="VBox/Scroll/Inner/MasterRow"]
+text = "MASTER VOLUME"
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector3(300, 0, 0)
+
+[node name="MasterSlider" type="HSlider" parent="VBox/Scroll/Inner/MasterRow"]
+min_value = -30
+max_value = 6
+step = 1.0
+custom_minimum_size = Vector3(300, 26, 0)
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="MasterValue" type="Label" parent="VBox/Scroll/Inner/MasterRow"]
+text = "0 dB"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+custom_minimum_size = Vector3(90, 0, 0)
+
+[node name="MusicRow" type="HBoxContainer" parent="VBox/Scroll/Inner"]
+theme_override_constants/separation = 20
+
+[node name="MusicLabel" type="Label" parent="VBox/Scroll/Inner/MusicRow"]
+text = "MUSIC VOLUME"
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector3(300, 0, 0)
+
+[node name="MusicSlider" type="HSlider" parent="VBox/Scroll/Inner/MusicRow"]
+min_value = -30
+max_value = 6
+step = 1.0
+value = -4.0
+custom_minimum_size = Vector3(300, 26, 0)
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="MusicValue" type="Label" parent="VBox/Scroll/Inner/MusicRow"]
+text = "-4 dB"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+custom_minimum_size = Vector3(90, 0, 0)
+
+[node name="SfxRow" type="HBoxContainer" parent="VBox/Scroll/Inner"]
+theme_override_constants/separation = 20
+
+[node name="SfxLabel" type="Label" parent="VBox/Scroll/Inner/SfxRow"]
+text = "SFX VOLUME"
+theme_override_font_sizes/font_size = 22
+custom_minimum_size = Vector3(300, 0, 0)
+
+[node name="SfxSlider" type="HSlider" parent="VBox/Scroll/Inner/SfxRow"]
+min_value = -30
+max_value = 6
+step = 1.0
+custom_minimum_size = Vector3(300, 26, 0)
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="SfxValue" type="Label" parent="VBox/Scroll/Inner/SfxRow"]
+text = "0 dB"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+custom_minimum_size = Vector3(90, 0, 0)
+
+[node name="SecDisplay" type="Label" parent="VBox/Scroll/Inner"]
+text = "- DISPLAY -"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 0.8, 0.45, 1)
+
+[node name="FullscreenCheck" type="CheckButton" parent="VBox/Scroll/Inner"]
+text = "FULLSCREEN (DESKTOP)"
 theme_override_font_sizes/font_size = 22
 
 [node name="Back" type="Button" parent="VBox"]
-text = "BACK"
-theme_override_font_sizes/font_size = 22
+text = "APPLY AND BACK"
+theme_override_font_sizes/font_size = 26
+custom_minimum_size = Vector3(0, 52, 0)

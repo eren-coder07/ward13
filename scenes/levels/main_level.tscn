@@ -159,6 +159,9 @@ volumetric_fog_enabled = true
 volumetric_fog_density = 0.028
 volumetric_fog_albedo = Color(0.6, 0.65, 0.75, 1)
 volumetric_fog_emission = Color(0.02, 0.03, 0.045, 1)
+fog_light_color = Color(0.30, 0.36, 0.44, 1)
+fog_density = 0.022
+fog_sky_affect = 0.3
 adjustment_enabled = true
 adjustment_contrast = 1.05
 adjustment_saturation = 0.82
@@ -616,10 +619,10 @@ ambience_player_path = NodePath("Audio/AmbiencePlayer")
 music_player_path = NodePath("Audio/MusicPlayer")
 chase_player_path = NodePath("Audio/ChasePlayer")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."] groups=["quality_env"]
 environment = SubResource("14")
 
-[node name="MoonLight" type="DirectionalLight3D" parent="."]
+[node name="MoonLight" type="DirectionalLight3D" parent="."] groups=["quality_light"]
 transform = Transform3D(-0.766044, -0.340626, 0.545115, 0, 0.848048, 0.529919, -0.642788, 0.405942, -0.649643, 0, 14, 0)
 light_energy = 0.14
 light_color = Color(0.55, 0.65, 0.9, 1)
@@ -753,21 +756,21 @@ mesh = SubResource("37")
 [node name="Col" type="CollisionShape3D" parent="Structure/WNorth_hdr"]
 shape = SubResource("38")
 
-[node name="LEntrance1" type="OmniLight3D" parent="Lights"]
+[node name="LEntrance1" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(-4, 3.1, 14)
 light_energy = 1.5
 light_color = Color(1, 0.9, 0.78, 1)
 omni_range = 9.0
 shadow_enabled = true
 
-[node name="LEntrance2" type="OmniLight3D" parent="Lights"]
+[node name="LEntrance2" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(3, 3.1, 20)
 light_energy = 1.3
 light_color = Color(1, 0.88, 0.75, 1)
 omni_range = 9.0
 shadow_enabled = true
 
-[node name="LEntranceFlicker" type="OmniLight3D" parent="Lights"]
+[node name="LEntranceFlicker" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(0, 3.1, 22)
 light_energy = 1.5
 light_color = Color(0.95, 0.97, 1, 1)
@@ -819,7 +822,7 @@ mesh = SubResource("47")
 [node name="Col" type="CollisionShape3D" parent="Structure/WCorrNEnd"]
 shape = SubResource("48")
 
-[node name="LCorr" type="OmniLight3D" parent="Lights"]
+[node name="LCorr" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(0, 2.7, 30)
 light_energy = 1.0
 light_color = Color(0.9, 0.92, 1, 1)
@@ -934,28 +937,28 @@ mesh = SubResource("71")
 [node name="Col" type="CollisionShape3D" parent="Structure/CMouth"]
 shape = SubResource("72")
 
-[node name="LWard1" type="OmniLight3D" parent="Lights"]
+[node name="LWard1" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(10, 3.1, 34)
 light_energy = 1.4
 light_color = Color(1, 0.84, 0.66, 1)
 omni_range = 9.0
 shadow_enabled = true
 
-[node name="LWard2" type="OmniLight3D" parent="Lights"]
+[node name="LWard2" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(20, 3.1, 36)
 light_energy = 1.3
 light_color = Color(1, 0.84, 0.66, 1)
 omni_range = 9.0
 shadow_enabled = true
 
-[node name="LWard3" type="OmniLight3D" parent="Lights"]
+[node name="LWard3" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(14, 3.1, 44)
 light_energy = 1.2
 light_color = Color(1, 0.84, 0.66, 1)
 omni_range = 9.0
 shadow_enabled = true
 
-[node name="LWardFlicker" type="OmniLight3D" parent="Lights"]
+[node name="LWardFlicker" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(22, 3.1, 44)
 light_energy = 1.4
 light_color = Color(1, 0.8, 0.6, 1)
@@ -1061,21 +1064,21 @@ mesh = SubResource("93")
 [node name="Col" type="CollisionShape3D" parent="Structure/WRampS"]
 shape = SubResource("94")
 
-[node name="LBase1" type="OmniLight3D" parent="Lights"]
+[node name="LBase1" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(-22, 0.4, 12)
 light_energy = 1.1
 light_color = Color(0.8, 0.85, 1, 1)
 omni_range = 9.0
 shadow_enabled = true
 
-[node name="LBase2" type="OmniLight3D" parent="Lights"]
+[node name="LBase2" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(-22, 0.4, 24)
 light_energy = 0.9
 light_color = Color(0.8, 0.85, 1, 1)
 omni_range = 9.0
 shadow_enabled = true
 
-[node name="LRamp" type="OmniLight3D" parent="Lights"]
+[node name="LRamp" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(-12, 0.9, 18)
 light_energy = 0.8
 light_color = Color(0.8, 0.85, 1, 1)
@@ -1172,7 +1175,7 @@ mesh = SubResource("113")
 [node name="Col" type="CollisionShape3D" parent="Structure/FDoorCourt"]
 shape = SubResource("114")
 
-[node name="LCourt" type="OmniLight3D" parent="Lights"]
+[node name="LCourt" type="OmniLight3D" parent="Lights"] groups=["quality_light"]
 position = Vector3(14, 2.8, 14)
 light_energy = 0.5
 light_color = Color(0.6, 0.7, 1, 1)

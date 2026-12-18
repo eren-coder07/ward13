@@ -8,6 +8,10 @@ extends RefCounted
 const BUTTON_FONT := 38
 const LABEL_FONT := 30
 const MIN_BUTTON_HEIGHT := 84.0
+const OPTION_FONT := 30
+const OPTION_MIN_HEIGHT := 56.0
+const CHECK_FONT := 30
+const CHECK_MIN_HEIGHT := 64.0
 ## Widening factor for centered menu containers (buttons column, panels).
 const CONTAINER_GROW := 1.8
 
@@ -39,6 +43,14 @@ static func widen(container: Control) -> void:
 
 
 static func _walk(node: Node) -> void:
+	var option := node as OptionButton
+	if option != null:
+		option.add_theme_font_size_override("font_size", OPTION_FONT)
+		option.custom_minimum_size.y = maxf(option.custom_minimum_size.y, OPTION_MIN_HEIGHT)
+	var check := node as CheckButton
+	if check != null:
+		check.add_theme_font_size_override("font_size", CHECK_FONT)
+		check.custom_minimum_size.y = maxf(check.custom_minimum_size.y, CHECK_MIN_HEIGHT)
 	var btn := node as Button
 	if btn != null:
 		btn.add_theme_font_size_override("font_size", BUTTON_FONT)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
 [ext_resource type="Shader" path="res://assets/shaders/vhs.gdshader" id="2"]
@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/final/player/heartbeat_slow.ogg" id="6"]
 [ext_resource type="AudioStream" path="res://assets/audio/final/player/heartbeat_fast.ogg" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="8"]
+[ext_resource type="Shader" path="res://assets/shaders/vhs_lite.gdshader" id="9"]
 
 [sub_resource type="ShaderMaterial" id="1"]
 shader = ExtResource("2")
@@ -26,6 +27,7 @@ corner_radius_bottom_right = 6
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1")
+vhs_shader_lite = ExtResource("9")
 
 [node name="VHSRect" type="ColorRect" parent="."]
 material = SubResource("1")
@@ -97,6 +99,97 @@ offset_top = 96
 offset_bottom = 128
 anchor_right = 1.0
 offset_right = -24
+
+[node name="FPSLabel" type="Label" parent="Overlay"]
+text = ""
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.62, 0.66, 0.62, 0.9)
+anchor_left = 1.0
+offset_left = -300
+offset_top = 130
+offset_bottom = 162
+anchor_right = 1.0
+offset_right = -24
+
+[node name="Brackets" type="Control" parent="Overlay"]
+modulate = Color(0.55, 1, 0.6, 0.32)
+mouse_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TLH" type="ColorRect" parent="Overlay/Brackets"]
+mouse_filter = 2
+offset_left = 18
+offset_top = 16
+offset_right = 60
+offset_bottom = 19
+
+[node name="TLV" type="ColorRect" parent="Overlay/Brackets"]
+mouse_filter = 2
+offset_left = 18
+offset_top = 16
+offset_right = 21
+offset_bottom = 58
+
+[node name="TRH" type="ColorRect" parent="Overlay/Brackets"]
+mouse_filter = 2
+anchor_left = 1.0
+offset_left = -60
+offset_top = 16
+offset_right = -18
+offset_bottom = 19
+
+[node name="TRV" type="ColorRect" parent="Overlay/Brackets"]
+mouse_filter = 2
+anchor_left = 1.0
+offset_left = -21
+offset_top = 16
+offset_right = -18
+offset_bottom = 58
+
+[node name="BLH" type="ColorRect" parent="Overlay/Brackets"]
+mouse_filter = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18
+offset_top = -19
+offset_right = 60
+offset_bottom = -16
+
+[node name="BLV" type="ColorRect" parent="Overlay/Brackets"]
+mouse_filter = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18
+offset_top = -58
+offset_right = 21
+offset_bottom = -16
+
+[node name="BRH" type="ColorRect" parent="Overlay/Brackets"]
+mouse_filter = 2
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60
+offset_top = -19
+offset_right = -18
+offset_bottom = -16
+
+[node name="BRV" type="ColorRect" parent="Overlay/Brackets"]
+mouse_filter = 2
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -21
+offset_top = -58
+offset_right = -18
+offset_bottom = -16
 
 [node name="ObjectiveLabel" type="Label" parent="Overlay"]
 text = "OBJECTIVE:"

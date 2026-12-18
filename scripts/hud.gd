@@ -6,6 +6,8 @@ extends CanvasLayer
 @export var static_burst_streams: Array[AudioStream] = []
 @export var heartbeat_slow: AudioStream
 @export var heartbeat_fast: AudioStream
+## Lite VHS shader used on LOW quality presets; wired in hud.tscn.
+@export var vhs_shader_lite: Shader
 
 @onready var vhs_rect: ColorRect = $VHSRect
 @onready var rec_label: Label = $Overlay/RecLabel
@@ -23,6 +25,7 @@ extends CanvasLayer
 @onready var note_body: RichTextLabel = $NotePanel/VBox/NoteBody
 @onready var burst_player: AudioStreamPlayer = $BurstPlayer
 @onready var heart_player: AudioStreamPlayer = $HeartPlayer
+@onready var fps_label: Label = $Overlay/FPSLabel
 
 var _static_amount: float = 0.0
 var _nv_amount: float = 0.0
@@ -35,6 +38,7 @@ var _nv_on: bool = false
 var _chase_target: float = 0.0
 var _note_open: bool = false
 var _threat: float = 0.0
+var _fps_accum: float = 0.0
 
 
 func _ready() -> void:
@@ -48,11 +52,23 @@ func _ready() -> void:
 	GameState.battery_changed.connect(_on_battery)
 	GameState.nv_state_changed.connect(_on_nv)
 	GameState.note_found.connect(_on_note_found)
+	GameState.quality_changed.connect(_apply_quality)
 	GameState.chase_state.connect(func(active: bool) -> void:
 		_chase_target = 1.0 if active else 0.0)
+	_apply_quality()
 	_on_battery(GameState.battery)
 	if GameState.objective.is_empty():
 		_on_objective("")
+
+
+## Live graphics application: VHS filter toggle + lite shader on LOW quality.
+func _apply_quality() -> void:
+	vhs_rect.visible = bool(GameState.settings["vhs"])
+	fps_label.visible = bool(GameState.settings["show_fps"])
+	var mat := vhs_rect.material as ShaderMaterial
+	if mat != null and vhs_shader_lite != null:
+		if int(GameState.settings["quality"]) == GameState.QUALITY_LOW:
+			mat.shader = vhs_shader_lite
 
 
 func _process(delta: float) -> void:
@@ -67,16 +83,24 @@ func _process(delta: float) -> void:
 	var ss: int = total % 60
 	timestamp_label.text = "REC %02d:%02d:%02d  PLAY" % [hh, mm, ss]
 
-	# Smooth shader params.
-	var mat := vhs_rect.material as ShaderMaterial
-	if mat != null:
-		_static_amount = lerpf(_static_amount, 0.0, delta * 2.4)
-		mat.set_shader_parameter("static_amount", clampf(_static_amount, 0.0, 1.0))
-		_nv_amount = lerpf(_nv_amount, 1.0 if _nv_on else 0.0, delta * 6.0)
-		mat.set_shader_parameter("nv_amount", _nv_amount)
-		_chase_amount = lerpf(_chase_amount, _chase_target, delta * 3.0)
-		mat.set_shader_parameter("chase_amount", _chase_amount)
+	# Smooth shader params (only when the filter is shown).
+	if vhs_rect.visible:
+		var mat := vhs_rect.material as ShaderMaterial
+		if mat != null:
+			_static_amount = lerpf(_static_amount, 0.0, delta * 2.4)
+			mat.set_shader_parameter("static_amount", clampf(_static_amount, 0.0, 1.0))
+			_nv_amount = lerpf(_nv_amount, 1.0 if _nv_on else 0.0, delta * 6.0)
+			mat.set_shader_parameter("nv_amount", _nv_amount)
+			_chase_amount = lerpf(_chase_amount, _chase_target, delta * 3.0)
+			mat.set_shader_parameter("chase_amount", _chase_amount)
 	_update_heartbeat(delta)
+
+	# FPS counter (toggle in settings - proves performance changes live).
+	if fps_label.visible:
+		_fps_accum += delta
+		if _fps_accum >= 0.5:
+			_fps_accum = 0.0
+			fps_label.text = "%d FPS" % Engine.get_frames_per_second()
 
 	# Subtitle timing.
 	if _subtitle_left > 0.0:
