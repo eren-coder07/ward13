@@ -64,7 +64,7 @@ func _ready() -> void:
 ## Look input from the touch look pad (mobile). Shares the mouse sensitivity
 ## pipeline so the settings slider affects touch the same way as mouse look.
 func add_look_delta(touch_delta: Vector2) -> void:
-		if frozen or hidden:
+		if frozen:
 				return
 		var sens := 0.0022 * mouse_sensitivity * float(GameState.settings["sensitivity"])
 		rotate_y(-touch_delta.x * sens)
@@ -83,23 +83,33 @@ func _apply_audio() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-		if frozen or hidden:
+		if frozen:
 				return
-		# Mouse look.
+		# Mouse look. Allowed while hidden too: you can peek around inside
+		# a locker / under the bed, which is core to the hiding fantasy.
 		if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 				var motion := event as InputEventMouseMotion
 				var sens := 0.0022 * mouse_sensitivity * float(GameState.settings["sensitivity"])
 				rotate_y(-motion.relative.x * sens)
 				head.rotation.x = clampf(head.rotation.x + motion.relative.y * sens * _look_y_sign(),
 								-1.45, 1.45)
-		# Interact / exit hiding.
+		# Interact / exit hiding (direct - the spot's collision is disabled
+		# while occupied, so the interact ray cannot hit it).
 		if event.is_action_pressed("interact"):
-				_try_interact()
+				if hidden:
+						_leave_hiding()
+				else:
+						_try_interact()
 		# Night vision toggle.
 		if event.is_action_pressed("night_vision"):
 				var nv := get_node_or_null("Head/LeanPivot/Camera3D/Camcorder") as Node
 				if nv != null and nv.has_method("toggle_night_vision"):
 						nv.toggle_night_vision()
+		# Camcorder zoom toggle (Z / L1 / touch ZM).
+		if event.is_action_pressed("zoom"):
+				var cam := get_node_or_null("Head/LeanPivot/Camera3D/Camcorder") as Node
+				if cam != null and cam.has_method("toggle_zoom"):
+						cam.toggle_zoom()
 
 
 func _physics_process(delta: float) -> void:
@@ -310,6 +320,14 @@ func enter_hiding(spot: Node3D) -> void:
 		var hud := get_tree().get_first_node_in_group("hud")
 		if hud != null and hud.has_method("set_hidden_state"):
 				hud.call("set_hidden_state", true)
+
+
+func _leave_hiding() -> void:
+		# Route through the spot so it restores its own collision and occupancy.
+		if current_hiding_spot != null:
+				current_hiding_spot.call("interact", self)
+		else:
+				exit_hiding()
 
 
 func exit_hiding() -> void:

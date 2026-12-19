@@ -7,14 +7,18 @@ extends Camera3D
 @export var battery_drain_per_sec: float = 0.9
 @export var flicker_min_interval: float = 4.0
 @export var flicker_max_interval: float = 11.0
+@export var zoom_fov: float = 44.0
 
 var nv_on: bool = false
 var _flicker_timer: float = 6.0
 var _flicker_active: float = 0.0
 var _base_light_energy: float = 1.35
+var _zoomed: bool = false
+var _base_fov: float = -1.0
 
 
 func _ready() -> void:
+	_base_fov = fov
 	if nv_light != null:
 		nv_light.visible = false
 		_base_light_energy = nv_light.light_energy
@@ -29,6 +33,19 @@ func toggle_night_vision() -> void:
 	if nv_light != null:
 		nv_light.visible = nv_on
 	GameState.nv_state_changed.emit(nv_on)
+
+## Camcorder zoom: smooth FOV pull-in with a tiny static pop, like a
+## handheld camera operator punching in. Toggled (tap Z / L1 / touch ZM).
+func toggle_zoom() -> void:
+	if _base_fov < 0.0:
+			return
+	_zoomed = not _zoomed
+	var target: float = zoom_fov if _zoomed else _base_fov
+	var tw := create_tween()
+	tw.tween_property(self, "fov", target, 0.18).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	GameState.request_static_burst(0.08)
+	GameState.show_subtitle("ZOOM %.1fX" % (_base_fov / zoom_fov) if _zoomed
+				else "ZOOM 1.0X", 1.2)
 
 
 func _process(delta: float) -> void:
