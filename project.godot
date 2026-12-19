@@ -12,7 +12,7 @@ config/features=PackedStringArray("4.3", "Forward Plus")
 boot_splash/bg_color=Color(0.0117, 0.0117, 0.0196, 1)
 boot_splash/show_image=false
 config/icon="res://icon.svg"
-config/version="1.4"
+config/version="1.5"
 
 [audio]
 

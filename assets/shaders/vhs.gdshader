@@ -22,11 +22,21 @@ void fragment() {
         uv.y += sin(uv.x * 61.0 - TIME * 3.3) * 0.0011 * distortion;
 
         vec3 col = texture(screen_tex, uv).rgb;
-
-        // Night vision: luminance gain + green phosphor tint.
         float lum = dot(col, vec3(0.299, 0.587, 0.114));
-        float boosted = pow(clamp(lum * (1.0 + 3.6 * nv_amount), 0.0, 1.0), 0.75);
-        vec3 nv_col = vec3(boosted * 0.28, boosted * 0.95, boosted * 0.34);
+
+        // Found-footage grade (non-NV): measured from reference frames -
+        // desaturated, faint grey-green cast, blacks crushed to near 0.
+        float grade = 1.0 - nv_amount;
+        col = mix(col, vec3(lum), 0.22 * grade);
+        col *= mix(vec3(1.0), vec3(0.965, 1.0, 0.915), grade);
+        col = max(col - vec3(0.014 * grade), vec3(0.0));
+
+        // Night vision: IR pool falloff + olive phosphor tint. Reference NV
+        // frames average R:G:B = 0.78:1.0:0.70 - muted olive, not lime green.
+        float pool = 0.45 + 0.55 * smoothstep(0.9, 0.15,
+                        length((uv - vec2(0.5)) * vec2(1.15, 1.0)));
+        float boosted = pow(clamp(lum * pool * (1.0 + 1.9 * nv_amount), 0.0, 1.0), 0.62);
+        vec3 nv_col = vec3(boosted * 0.66, boosted * 0.80, boosted * 0.58);
         col = mix(col, nv_col, nv_amount);
 
         // VHS grain.
@@ -41,10 +51,10 @@ void fragment() {
         float n = hash12(uv * vec2(640.0, 360.0) + vec2(TIME * 211.0, TIME * 137.0));
         col = mix(col, vec3(n * 0.85), clamp(static_amount, 0.0, 1.0) * 0.92);
 
-        // Vignette.
+        // Vignette: in NV the tube blacks out hard at the edges.
         vec2 v = uv * (1.0 - uv);
         float vig = pow(v.x * v.y * 15.0, 0.55);
-        col *= mix(1.0, vig, vignette_strength);
+        col *= mix(1.0, vig, vignette_strength * mix(1.0, 1.45, nv_amount));
 
         // Danger vignette (chase): red closing in at the edges.
         float edge = 1.0 - smoothstep(0.28, 0.75, distance(uv, vec2(0.5)));

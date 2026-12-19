@@ -61,7 +61,7 @@ The layer only appears on mobile builds; for desktop layout testing run:
 ## Download (Android)
 
 Prebuilt signed APK: https://github.com/eren-coder07/ward13/releases/latest
-(`ward13_v1.4_arm32.apk` - armeabi-v7a, Android 5.0+).
+(`ward13_v1.5_arm32.apk` - armeabi-v7a, Android 5.0+).
 
 ## Running
 
@@ -85,7 +85,7 @@ immersive mode, and the Mobile renderer. Rebuild it headless:
 # one-time: Android SDK (platform-34, build-tools 34.0.0), JDK 17+,
 # export templates 4.3, then point Godot at them:
 #   editor settings: filesystem/export/android/android_sdk_path / java_sdk_path
-godot --headless --path . --export-release "Android" exports/ward13_v1.4_arm32.apk
+godot --headless --path . --export-release "Android" exports/ward13_v1.5_arm32.apk
 ```
 
 The release signing key lives in `config/release.keystore` (alias `ward13`,
